@@ -1,6 +1,6 @@
 # Dự án Kiểm thử Hệ thống Tính toán Giảm giá Đơn hàng
 
-> Dự án này tập trung vào việc phân tích, thiết kế kịch bản kiểm thử và triển khai logic tính toán số tiền giảm giá cho một hệ thống thương mại điện tử dựa trên giá trị đơn hàng và phương thức thanh toán.
+> Dự án này tập trung vào việc phân tích, thiết kế kịch bản kiểm thử và triển khai logic tính toán số tiền giảm giá cho một hệ thống thương mại điện tử dựa trên giá trị đơn hàng và phương thức thanh toán. Áp dụng cả hai phương pháp: Kiểm thử Hộp đen (Black-box) và Kiểm thử Hộp trắng (White-box).
 
 ---
 
@@ -31,9 +31,9 @@ Hệ thống tính toán số tiền giảm giá dựa trên hai tham số đầ
 
 ## 2. Bảng Quyết định (Decision Table)
 
-Dưới đây là bảng phân tích các tổ hợp điều kiện và hành động tương ứng để phục vụ cho việc thiết kế Test Case:
+Dưới đây là bảng phân tích các tổ hợp điều kiện và hành động tương ứng để phục vụ cho việc thiết kế Test Case Hộp đen:
 
-| **điều kiện** | **R1** | **R2** | **R3** | **R4** | **R5** | **R6** | **R7** | **R8** | **R9** | **R10** | **R11** | **R12** | **R13** | **R14** | **R15** | **R16** | **R17** | **R18** |
+| **Điều kiện** | **R1** | **R2** | **R3** | **R4** | **R5** | **R6** | **R7** | **R8** | **R9** | **R10** | **R11** | **R12** | **R13** | **R14** | **R15** | **R16** | **R17** | **R18** |
 | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | COD | T | T | T | T | T | T | F | F | F | F | F | F | F | F | F | F | F | F |
 | E-wallet | - | - | - | - | - | - | T | T | T | T | T | T | F | F | F | F | F | F |
@@ -45,34 +45,18 @@ Dưới đây là bảng phân tích các tổ hợp điều kiện và hành đ
 | 2000K <= V <= 20000K | - | - | - | - | T | F | - | - | - | - | T | F | - | - | - | - | T | F |
 | V > 20000K | - | - | - | - | - | T | - | - | - | - | - | T | - | - | - | - | - | T |
 | | | | | | | | | | | | | | | | | | | |
-| **hành động** | | | | | | | | | | | | | | | | | | |
+| **Hành động** | | | | | | | | | | | | | | | | | | |
 | Không giảm giá | | x | x | | | | | x | | | | | | x | x | x | | |
 | Giảm 5% (max 100k) | | | | x | x | | | | | | | | | | | | | |
 | Giảm 10% (max 200k)| | | | | | | | | x | x | x | | | | | | | |
 | Giảm 15% | | | | | | | | | | | | | | | | | x | |
 | Lỗi | x | | | | | x | x | | | | | x | x | | | | | x |
 
-
 ---
 
-## 3. Kịch bản Kiểm thử Giá trị biên (Boundary Value Test Cases)
+## 3. Danh sách Ca Kiểm thử Hộp Đen (Black-box Test Cases)
 
-Các trường hợp kiểm thử dưới đây tập trung vào các ngưỡng giới hạn để đảm bảo tính chính xác và xử lý lỗi tốt của hệ thống:
-
-| STT | Giá trị V (VNĐ) | Phương thức (M) | Kết quả kỳ vọng (Giảm giá) | Ghi chú |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | `99.999` | COD | **Lỗi** | Dưới ngưỡng tối thiểu (`V < 100.000`) |
-| **2** | `100.000` | COD | `0` | Giá trị biên dưới |
-| **3** | `100.001` | COD | `0` | Trên biên dưới một chút |
-| **4** | `1.000.000` | E-wallet | `100.000` | Giảm 10% của 1.000.000 |
-| **5** | `19.999.999` | E-wallet | `200.000` | Chạm ngưỡng tối đa (Cap 200k) |
-| **6** | `20.000.000` | Credit Card | `3.000.000` | Giảm 15% tại biên trên |
-| **7** | `20.000.001` | Credit Card | **Lỗi** | Vượt ngưỡng tối đa (`V > 20.000.000`) |
-
----
-## 3. Danh sách Ca Kiểm thử (Test Cases)
-
-Dựa trên các kỹ thuật thiết kế kịch bản kiểm thử, dưới đây là các ca kiểm thử chi tiết được sinh ra để đảm bảo độ bao phủ của hệ thống.
+Dựa trên các kỹ thuật thiết kế kịch bản kiểm thử, dưới đây là các ca kiểm thử chi tiết được sinh ra để đảm bảo độ bao phủ các yêu cầu của hệ thống.
 
 ### 3.1. Ca Kiểm thử dựa trên Bảng Quyết định (Decision Table Testing)
 Bộ test case này sinh ra 18 trường hợp tương ứng với 18 cột (Rule) từ `R1` đến `R18` trong bảng quyết định ở phần 2. Việc này đảm bảo mọi luồng logic kết hợp giữa Giá trị đơn hàng và Phương thức thanh toán đều được kiểm tra.
@@ -98,12 +82,8 @@ Bộ test case này sinh ra 18 trường hợp tương ứng với 18 cột (Rul
 | **TC_DT_17** | `R17` | Credit Card | `5.000.000` | `750.000 VNĐ` | Giảm 15% (Không có giới hạn Cap) |
 | **TC_DT_18** | `R18` | Credit Card | `25.000.000` | **Lỗi (Out of range)** | Hệ thống từ chối đơn hàng > 20M |
 
----
-
 ### 3.2. Ca Kiểm thử Giá trị Biên (Boundary Value Analysis)
-Các mốc giá trị biên quan trọng của hệ thống bao gồm: `100.000` (Min hệ thống), `500.000` (Ngưỡng E-wallet), `1.000.000` (Ngưỡng COD), `2.000.000` (Ngưỡng Credit Card & Điểm chạm Cap của COD/E-wallet), và `20.000.000` (Max hệ thống). 
-
-Ta tiến hành kiểm thử tại giá trị biên, ngay dưới biên và ngay trên biên (bước nhảy 1 VNĐ).
+Các mốc giá trị biên quan trọng của hệ thống bao gồm: `100.000` (Min hệ thống), `500.000` (Ngưỡng E-wallet), `1.000.000` (Ngưỡng COD), `2.000.000` (Ngưỡng Credit Card & Điểm chạm Cap của COD/E-wallet), và `20.000.000` (Max hệ thống). Ta tiến hành kiểm thử tại giá trị biên, ngay dưới biên và ngay trên biên.
 
 | Mã TC | Phương thức (M) | Giá trị Đơn hàng (V) | Kết quả mong đợi | Ghi chú Giá trị biên |
 | :---: | :--- | :--- | :--- | :--- |
@@ -122,10 +102,33 @@ Ta tiến hành kiểm thử tại giá trị biên, ngay dưới biên và ngay
 | **TC_BVA_13** | E-wallet | `1.999.999` | `199.999 VNĐ` | Ngay dưới điểm chạm Cap (200k) của E-wallet |
 | **TC_BVA_14** | E-wallet | `2.000.000` | `200.000 VNĐ` | Vừa chạm ngưỡng Cap của E-wallet |
 | **TC_BVA_15** | Credit Card | `19.999.999` | `2.999.999 VNĐ` | Ngay dưới biên tối đa hệ thống |
-| **TC_BVA_16** | Credit Card | `20.000.000` | `3.000.000
-V
-## 4. Liên kết dự án
+| **TC_BVA_16** | Credit Card | `20.000.000` | `3.000.000 VNĐ` | Tại biên tối đa hệ thống |
 
-Mọi thông tin chi tiết về mã nguồn, bộ test case hoàn chỉnh và cách triển khai có thể tham khảo tại:
-* [Link tới Repository](#)
-* [Link tới Tài liệu Test Plan/Test Execution](#)
+---
+
+## 4. Kiểm thử Hộp Trắng - Dòng điều khiển (Độ phủ C2)
+
+Để đảm bảo chất lượng mã nguồn (Source code), kỹ thuật kiểm thử dòng điều khiển với **Độ phủ quyết định/nhánh (Branch Coverage - C2)** được áp dụng. Mục tiêu là thiết kế các ca kiểm thử đi qua toàn bộ các nhánh Đúng (True) và Sai (False) của tất cả các câu lệnh điều kiện `if/elif/else` trong hàm tính toán.
+
+Dựa trên Đồ thị dòng điều khiển (CFG) của chương trình, tập hợp 10 ca kiểm thử sau đây được thiết kế để đảm bảo duyệt qua 100% các nhánh logic:
+
+| Mã TC | V (VNĐ) | M | Mục đích kiểm thử (Nhánh bao phủ) | Kết quả kỳ vọng |
+| :---: | :--- | :--- | :--- | :--- |
+| **C2_01** | `50.000` | `1` | Nhánh True: Lỗi phạm vi V | Lỗi: Ngoài phạm vi hệ thống |
+| **C2_02** | `500.000` | `1` | Nhánh `m=1` (True), Nhánh `V >= 1M` (False) | `0 VNĐ` |
+| **C2_03** | `1.500.000` | `1` | Nhánh `m=1` (True), Nhánh `V >= 1M` (True), Chưa chạm Cap COD | `75.000 VNĐ` |
+| **C2_04** | `5.000.000` | `1` | Nhánh `m=1` (True), Nhánh chạm Cap COD (True) | `100.000 VNĐ` |
+| **C2_05** | `300.000` | `2` | Nhánh `m=1` (False), Nhánh `m=2` (True), Nhánh `V >= 500k` (False) | `0 VNĐ` |
+| **C2_06** | `1.500.000` | `2` | Nhánh `m=2` (True), Nhánh `V >= 500k` (True), Chưa chạm Cap E-wallet| `150.000 VNĐ` |
+| **C2_07** | `5.000.000` | `2` | Nhánh `m=2` (True), Nhánh chạm Cap E-wallet (True) | `200.000 VNĐ` |
+| **C2_08** | `1.500.000` | `3` | Nhánh `m=1,2` (False), Nhánh `m=3` (True), Nhánh `V >= 2M` (False) | `0 VNĐ` |
+| **C2_09** | `5.000.000` | `3` | Nhánh `m=3` (True), Nhánh `V >= 2M` (True) | `750.000 VNĐ` |
+| **C2_10** | `500.000` | `4` | Nhánh else: Các nhánh `m=1, 2, 3` đều False | Lỗi: Phương thức thanh toán... |
+
+---
+
+## 5. Liên kết dự án
+
+Mọi thông tin chi tiết về mã nguồn, bộ test case tự động (`unittest`) hoàn chỉnh và cách triển khai có thể tham khảo tại:
+* **Repository:** [https://github.com/trinhxuanhoa/Software_Testing.git](https://github.com/trinhxuanhoa/Software_Testing.git)
+* *(Bổ sung link tài liệu chi tiết tại đây nếu có)*

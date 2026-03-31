@@ -1,6 +1,6 @@
 def calculate_discount():
     try:
-        # Nhập giá trị đơn hàng (V)
+
         v = int(input("Nhập giá trị đơn hàng (V): "))
         
         # Nhập phương thức thanh toán (M)
@@ -8,14 +8,12 @@ def calculate_discount():
         print("1: COD | 2: E-wallet | 3: Credit Card")
         m = int(input("Nhập lựa chọn (1/2/3): "))
         
-        # Kiểm tra điều kiện biên hệ thống (Input không hợp lệ)
         if v < 100000 or v > 20000000:
             print("Lỗi: Input không hợp lệ (Ngoài phạm vi hệ thống)!")
             return
             
         discount = 0
         
-        # Xử lý logic tính toán giảm giá theo từng phương thức
         if m == 1:
             # 1: COD
             if v >= 1000000:
@@ -39,7 +37,6 @@ def calculate_discount():
             print("Lỗi: Phương thức thanh toán không hợp lệ!")
             return
             
-        # In ra kết quả, định dạng phân cách hàng nghìn bằng dấu chấm
         formatted_discount = f"{discount:,}".replace(',', '.')
         print(f"-> Số tiền giảm giá (Expected Output): {formatted_discount} VNĐ")
         
