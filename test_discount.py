@@ -154,5 +154,44 @@ class TestDiscountC2(unittest.TestCase):
         print(f"-> Chương trình trả về: {output.strip().split(chr(10))[-1]}")
         self.assertIn("Phương thức thanh toán không hợp lệ!", output)
 
+class TestDiscountAllUses(unittest.TestCase):
+    def test_all_uses_cases(self):
+        print("\n" + "="*50)
+        print("BẮT ĐẦU CHẠY KIỂM THỬ DÒNG DỮ LIỆU - ĐỘ PHỦ ALL-USES (10 TEST CASES)")
+        print("="*50)
+        
+        # Cấu trúc: (Mã TC, V, M, Kết quả mong đợi in ra màn hình)
+        # Các test cases này khớp chính xác với bảng test report All-Uses trong file báo cáo LaTeX
+        test_data = [
+            ("AU_01", "50000", "1", "Ngoài phạm vi hệ thống"),
+            ("AU_02", "500000", "1", "0 VNĐ"),
+            ("AU_03", "1500000", "1", "75.000 VNĐ"),
+            ("AU_04", "5000000", "1", "100.000 VNĐ"),
+            ("AU_05", "300000", "2", "0 VNĐ"),
+            ("AU_06", "1500000", "2", "150.000 VNĐ"),
+            ("AU_07", "5000000", "2", "200.000 VNĐ"),
+            ("AU_08", "1500000", "3", "0 VNĐ"),
+            ("AU_09", "5000000", "3", "750.000 VNĐ"),
+            ("AU_10", "500000", "4", "Phương thức thanh toán không hợp lệ!")
+        ]
+
+        for tc_id, v, m, expected in test_data:
+            with self.subTest(tc_id=tc_id, v=v, m=m):
+                # Xác định tên phương thức để in log cho đẹp
+                method_name = "COD" if m=='1' else "E-wallet" if m=='2' else "Credit Card" if m=='3' else "Không hợp lệ"
+                print(f"\n[{tc_id}] Input: V={v}, M={m} ({method_name})")
+                
+                # Mock luồng I/O (Chặn input từ bàn phím và output ra màn hình)
+                with patch('sys.stdout', new_callable=io.StringIO) as mock_stdout, \
+                     patch('builtins.input', side_effect=[v, m]):
+                    calculate_discount()
+                    output = mock_stdout.getvalue()
+                
+                # Trích xuất dòng kết quả cuối cùng
+                actual_result = output.strip().split('\n')[-1]
+                print(f"-> Chờ đợi: {expected} | Trả về: {actual_result}")
+                
+                # Kiểm thử tự động (Assertion)
+                self.assertIn(expected, output, f"Failed tại {tc_id}: Chờ {expected} nhưng được {actual_result}")
 if __name__ == '__main__':
     unittest.main()
