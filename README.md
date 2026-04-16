@@ -131,4 +131,3 @@ Dựa trên Đồ thị dòng điều khiển (CFG) của chương trình, tập
 
 Mọi thông tin chi tiết về mã nguồn, bộ test case tự động (`unittest`) hoàn chỉnh và cách triển khai có thể tham khảo tại:
 * **Repository:** [https://github.com/trinhxuanhoa/Software_Testing.git](https://github.com/trinhxuanhoa/Software_Testing.git)
-* *(Bổ sung link tài liệu chi tiết tại đây nếu có)*
